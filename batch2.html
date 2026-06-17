@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yoga Day 2026 — Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Raleway', sans-serif; background: #f9f7f3; min-height: 100vh; padding: 2rem 1rem 3rem; color: #3a3028; font-weight: 300; }
+  .form-wrap { max-width: 480px; margin: 0 auto; }
+  .form-header { text-align: center; margin-bottom: 2rem; }
+  .event-label { font-family: 'Cormorant', serif; font-size: 20px; font-weight: 400; letter-spacing: 0.04em; color: #7a6652; margin-bottom: 4px; font-style: italic; }
+  .event-date { font-family: 'Cormorant', serif; font-size: 24px; letter-spacing: 0.02em; color: #3a3028; font-weight: 500; font-style: italic; margin-bottom: 18px; text-transform: none; }
+  h1 { font-family: 'Cormorant', serif; font-size: 34px; font-weight: 500; margin-bottom: 8px; letter-spacing: 0.01em; line-height: 1.2; color: #3a3028; }
+  .sub { font-size: 14px; color: #a08c78; font-weight: 300; }
+  .card { background: #fff; border: 1px solid #ede8e0; border-radius: 14px; padding: 1.5rem; margin-bottom: 1rem; }
+  .field { margin-bottom: 1.25rem; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 12px; color: #a08c78; margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 400; }
+  input[type=text], input[type=tel] { width: 100%; padding: 10px 12px; border: 1px solid #e0d8cc; border-radius: 8px; font-size: 15px; font-family: 'Raleway', sans-serif; font-weight: 300; outline: none; transition: border 0.15s; background: #fdfcfa; color: #3a3028; }
+  input:focus { border-color: #9c8068; background: #fff; }
+  .field-hint { font-size: 12px; color: #7a6252; margin-top: 5px; font-weight: 400; }
+  .section-title { font-size: 11px; font-weight: 400; color: #b8a898; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mode-btn { padding: 14px 12px; border: 1px solid #e0d8cc; border-radius: 10px; background: #fdfcfa; color: #5a4a3a; cursor: pointer; font-size: 14px; font-family: 'Raleway', sans-serif; font-weight: 300; text-align: center; transition: all 0.15s; }
+  .mode-btn:hover { background: #f5f0e8; }
+  .mode-btn.selected { border: 2px solid #9c8068; background: #f5f0e8; color: #3a3028; font-weight: 400; }
+  .mode-icon { font-size: 20px; display: block; margin-bottom: 5px; }
+  .batch-option { border: 1px solid #e0d8cc; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; cursor: pointer; background: #fdfcfa; transition: all 0.15s; }
+  .batch-option:hover:not(.disabled) { background: #f5f0e8; }
+  .batch-option.selected { border: 2px solid #9c8068; background: #f5f0e8; }
+  .batch-option.disabled { opacity: 0.4; cursor: not-allowed; }
+  .batch-top { display: flex; justify-content: space-between; align-items: center; }
+  .batch-name { font-size: 15px; font-weight: 400; color: #3a3028; }
+  .batch-time { font-size: 13px; color: #a08c78; margin-top: 4px; font-weight: 300; }
+  .spots { font-size: 12px; padding: 3px 10px; border-radius: 20px; font-weight: 400; }
+  .spots.open { background: #e8f2e0; color: #3a6020; }
+  .spots.low { background: #fef3e2; color: #7a4a00; }
+  .spots.full { background: #fde8e8; color: #7a1f1f; }
+  .submit-btn { width: 100%; padding: 14px; background: #7a6252; color: #fdfcfa; border: none; border-radius: 10px; font-size: 15px; font-family: 'Raleway', sans-serif; font-weight: 400; cursor: pointer; margin-top: 0.25rem; transition: opacity 0.15s; letter-spacing: 0.03em; }
+  .submit-btn:hover:not(:disabled) { opacity: 0.85; }
+  .submit-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .change-link { display: block; text-align: center; margin-top: 1rem; font-size: 13px; color: #b8a898; cursor: pointer; font-weight: 300; text-decoration: underline; text-underline-offset: 3px; }
+  .change-link:hover { color: #5a4a3a; }
+  .error-msg { font-size: 13px; color: #8b2020; margin-top: 8px; padding: 10px 12px; background: #fde8e8; border-radius: 8px; font-weight: 300; }
+  .info-msg { font-size: 13px; color: #5a4a3a; margin-top: 8px; padding: 10px 12px; background: #f5f0e8; border-radius: 8px; font-weight: 300; border: 1px solid #e0d8cc; }
+  .loading-txt { font-size: 13px; color: #b8a898; text-align: center; padding: 8px 0; font-weight: 300; }
+  .success-wrap { text-align: center; padding: 3rem 1.5rem; }
+  .success-icon { font-size: 44px; margin-bottom: 1rem; }
+  .success-wrap h2 { font-family: 'Cormorant', serif; font-size: 30px; font-weight: 500; margin-bottom: 10px; color: #3a3028; }
+  .success-wrap p { font-size: 14px; color: #7a6652; font-weight: 300; line-height: 1.7; }
+  .success-wrap .detail { font-size: 13px; color: #b8a898; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #ede8e0; }
+  .success-wrap .detail a { color: #7a6252; text-decoration: none; font-weight: 400; }
+  .register-another { display: inline-block; margin-top: 1.25rem; padding: 10px 24px; border: 1px solid #c8b8a8; border-radius: 8px; font-size: 14px; font-family: 'Raleway', sans-serif; font-weight: 400; color: #7a6252; background: transparent; cursor: pointer; transition: all 0.15s; }
+  .register-another:hover { background: #f5f0e8; }
+  .current-reg { background: #f5f0e8; border-radius: 10px; padding: 14px 16px; margin-bottom: 1rem; }
+  .current-reg .label { font-size: 11px; color: #b8a898; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+  .current-reg .value { font-size: 15px; font-weight: 400; color: #3a3028; }
+  .current-reg .sub-value { font-size: 13px; color: #a08c78; margin-top: 2px; font-weight: 300; }
+  .footer { text-align: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #ede8e0; }
+  .footer p { font-size: 13px; color: #b8a898; font-weight: 300; line-height: 1.7; }
+  .footer a { color: #7a6252; text-decoration: none; font-weight: 400; }
+  .footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="form-wrap">
+  <div class="form-header">
+    <div class="event-label">International Yoga Day</div>
+    <div class="event-date">June 21st, Sunday</div>
+    <h1>Yoga Day Registration</h1>
+    <p class="sub" style="font-family: 'Cormorant', serif; font-size: 22px; font-style: italic; color: #7a6652; font-weight: 500;">Join us at <span style="font-weight:600; font-style: normal;">Abhyasa</span> for IYD 2026</p>
+  </div>
+
+  <div id="view-register">
+    <div class="card">
+      <div class="field">
+        <label for="name">Your name <span style="color:#c0785a;">*</span></label>
+        <input type="text" id="name" placeholder="Full name" />
+      </div>
+      <div class="field">
+        <label for="phone">Phone number <span style="color:#c0785a;">*</span></label>
+        <input type="tel" id="phone" placeholder="Phone number" maxlength="15" />
+        <div class="field-hint">Enter your phone number without + or country code</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">How will you attend?</div>
+      <div class="mode-grid">
+        <button class="mode-btn" id="btn-inperson" onclick="selectMode('In-Person')">
+          <span class="mode-icon">📍</span>In-Person
+        </button>
+        <button class="mode-btn" id="btn-online" onclick="selectMode('Online')">
+          <span class="mode-icon">💻</span>Online
+        </button>
+      </div>
+    </div>
+
+    <div class="card" id="batch-card" style="display:none;">
+      <div class="section-title">Choose a batch</div>
+      <div id="batch-loading" class="loading-txt">Fetching available spots…</div>
+      <div id="batch-list" style="display:none;"></div>
+    </div>
+
+    <div id="error-area"></div>
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()" disabled>Register now</button>
+    <span class="change-link" onclick="showChangeView()">Already registered? Change your batch</span>
+  </div>
+
+  <div id="view-change" style="display:none;">
+    <div class="card">
+      <div class="field">
+        <label for="change-phone">Your registered phone number</label>
+        <input type="tel" id="change-phone" placeholder="Phone number" maxlength="15" />
+        <div class="field-hint">Enter the number you registered with</div>
+      </div>
+      <div id="lookup-error"></div>
+      <button class="submit-btn" style="margin-top:1rem;" onclick="lookupRegistration()">Find my registration</button>
+    </div>
+
+    <div id="change-details" style="display:none;">
+      <div class="card">
+        <div class="section-title">Your current registration</div>
+        <div class="current-reg">
+          <div class="label">Name</div>
+          <div class="value" id="change-name"></div>
+        </div>
+        <div class="current-reg">
+          <div class="label">Currently registered for</div>
+          <div class="value" id="change-current-batch"></div>
+          <div class="sub-value" id="change-current-mode"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">Update your attendance mode</div>
+        <div class="mode-grid">
+          <button class="mode-btn" id="change-btn-inperson" onclick="selectChangeMode('In-Person')">
+            <span class="mode-icon">📍</span>In-Person
+          </button>
+          <button class="mode-btn" id="change-btn-online" onclick="selectChangeMode('Online')">
+            <span class="mode-icon">💻</span>Online
+          </button>
+        </div>
+      </div>
+      <div class="card" id="change-batch-card" style="display:none;">
+        <div class="section-title">Select a new batch</div>
+        <div id="change-batch-list"></div>
+      </div>
+      <div id="change-error"></div>
+      <button class="submit-btn" id="change-submit-btn" onclick="submitChange()" disabled>Confirm change</button>
+    </div>
+
+    <span class="change-link" onclick="showRegisterView()">← Back to registration</span>
+  </div>
+
+  <div id="view-success" style="display:none;">
+    <div class="card success-wrap">
+      <div class="success-icon">🧘</div>
+      <h2 id="success-title">You're registered!</h2>
+      <p id="success-msg"></p>
+      <div class="detail" style="font-family:'Cormorant',serif;font-size:22px;font-style:italic;color:#3a3028;font-weight:500;border:none;padding-bottom:0;margin-bottom:0.25rem;">June 21st, Sunday</div><div class="detail">Have questions? <a href="https://wa.me/919962118294">Reach out to Shruthi on WhatsApp</a>.</div>
+      <button class="register-another" onclick="resetForm()">Register another person</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Have questions? <a href="https://wa.me/919962118294">Reach out to Shruthi on WhatsApp</a></p>
+  </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbygOJzxLgWhjbUBXQwP1VOVfYe_Z-3N5XhwsnMpn3C2m51fWLdnThHMVYQxpBiOwUdk/exec";
+const BATCHES = [
+  { key: "Morning : 8:00 AM - 9:00 AM", label: "Morning batch", time: "8:00 AM – 9:00 AM" },
+  { key: "Evening : 5:45 PM - 6:45 PM", label: "Evening batch", time: "5:45 PM – 6:45 PM" }
+];
+
+let selectedMode = null, selectedBatch = null, counts = {}, LIMIT = 14;
+let changeData = null, selectedNewBatch = null, selectedNewMode = null;
+
+function normalisePhone(val) { return val.replace(/\D/g, ""); }
+function isValidPhone(val) { const d = val.replace(/\D/g, ""); return d.length >= 7 && d.length <= 15; }
+
+function showView(id) {
+  ["view-register","view-change","view-success"].forEach(v => {
+    document.getElementById(v).style.display = v === id ? "block" : "none";
+  });
+}
+function showRegisterView() { showView("view-register"); }
+function showChangeView() { showView("view-change"); document.getElementById("change-details").style.display = "none"; }
+
+function resetForm() {
+  selectedMode = null; selectedBatch = null;
+  document.getElementById("name").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("btn-inperson").classList.remove("selected");
+  document.getElementById("btn-online").classList.remove("selected");
+  document.getElementById("batch-card").style.display = "none";
+  document.getElementById("batch-list").style.display = "none";
+  document.getElementById("error-area").innerHTML = "";
+  document.getElementById("submit-btn").disabled = true;
+  document.getElementById("submit-btn").textContent = "Register now";
+  showView("view-register");
+}
+
+function selectMode(mode) {
+  selectedMode = mode; selectedBatch = null;
+  document.getElementById("btn-inperson").classList.toggle("selected", mode === "In-Person");
+  document.getElementById("btn-online").classList.toggle("selected", mode === "Online");
+  document.getElementById("batch-card").style.display = "block";
+  document.getElementById("batch-loading").style.display = "block";
+  document.getElementById("batch-list").style.display = "none";
+  updateSubmit(); fetchCounts();
+}
+
+async function fetchCounts() {
+  try {
+    const res = await fetch(SCRIPT_URL + "?t=" + Date.now());
+    const data = await res.json();
+    counts = data.counts || {}; LIMIT = data.limit || 14;
+  } catch(e) { counts = {}; }
+  renderBatches();
+}
+
+function spotsHtml(batchKey, isInPerson) {
+  if (!isInPerson) return "";
+  const c = (counts[batchKey] && counts[batchKey].offline) || 0;
+  const left = LIMIT - c;
+  if (left <= 0) return `<span class="spots full">Full</span>`;
+  if (left <= 4) return `<span class="spots low">${left} spot${left===1?"":"s"} left</span>`;
+  return `<span class="spots open">${left} spots left</span>`;
+}
+
+function renderBatches() {
+  const list = document.getElementById("batch-list");
+  list.innerHTML = "";
+  const isInPerson = selectedMode === "In-Person";
+  BATCHES.forEach(b => {
+    const c = (counts[b.key] && counts[b.key].offline) || 0;
+    const isFull = isInPerson && c >= LIMIT;
+    const div = document.createElement("div");
+    div.className = "batch-option" + (isFull?" disabled":"") + (selectedBatch===b.key?" selected":"");
+    div.innerHTML = `<div class="batch-top"><span class="batch-name">${b.label}</span>${spotsHtml(b.key, isInPerson)}</div><div class="batch-time">${b.time}</div>`;
+    if (!isFull) div.onclick = () => { selectedBatch = b.key; renderBatches(); updateSubmit(); };
+    list.appendChild(div);
+  });
+  document.getElementById("batch-loading").style.display = "none";
+  document.getElementById("batch-list").style.display = "block";
+}
+
+function updateSubmit() {
+  const name = document.getElementById("name").value.trim();
+  const phone = normalisePhone(document.getElementById("phone").value);
+  document.getElementById("submit-btn").disabled = !(name && isValidPhone(document.getElementById("phone").value) && selectedMode && selectedBatch);
+}
+
+document.getElementById("name").addEventListener("input", updateSubmit);
+document.getElementById("phone").addEventListener("input", updateSubmit);
+
+async function submitForm() {
+  const name = document.getElementById("name").value.trim();
+  const phone = normalisePhone(document.getElementById("phone").value);
+  const errArea = document.getElementById("error-area");
+  errArea.innerHTML = "";
+  if (!isValidPhone(document.getElementById("phone").value)) { errArea.innerHTML = `<div class="error-msg">Please enter a valid phone number.</div>`; return; }
+  const btn = document.getElementById("submit-btn");
+  btn.disabled = true; btn.textContent = "Registering…";
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", redirect: "follow", body: JSON.stringify({ action: "register", name, phone, batch: selectedBatch, mode: selectedMode }) });
+    const data = await res.json();
+    if (data.success) {
+      showView("view-success");
+      document.getElementById("success-title").textContent = "You're registered!";
+      document.getElementById("success-msg").textContent = `${name}, you're confirmed for the ${selectedBatch} (${selectedMode}). See you on Yoga Day!`;
+    } else if (data.alreadyRegistered) {
+      errArea.innerHTML = `<div class="info-msg">You're already registered for <strong>${data.batch}</strong> (${data.mode}). Use "Change your batch" below if you'd like to switch.</div>`;
+      btn.disabled = false; btn.textContent = "Register now";
+    } else {
+      errArea.innerHTML = `<div class="error-msg">${data.message}</div>`;
+      btn.disabled = false; btn.textContent = "Register now";
+      fetchCounts();
+    }
+  } catch(e) {
+    errArea.innerHTML = `<div class="error-msg">Something went wrong. Please try again.</div>`;
+    btn.disabled = false; btn.textContent = "Register now";
+  }
+}
+
+async function lookupRegistration() {
+  const phone = normalisePhone(document.getElementById("change-phone").value);
+  const errEl = document.getElementById("lookup-error");
+  errEl.innerHTML = "";
+  if (phone.length !== 10) { errEl.innerHTML = `<div class="error-msg">Please enter a valid 10-digit phone number.</div>`; return; }
+  const btn = event.target;
+  btn.disabled = true; btn.textContent = "Looking up…";
+  try {
+    const res = await fetch(SCRIPT_URL, { method: "POST", redirect: "follow", body: JSON.stringify({ action: "lookup", phone }) });
+    const data = await res.json();
+    if (data.found) {
+      changeData = data;
+      document.getElementById("change-name").textContent = data.name;
+      document.getElementById("change-current-batch").textContent = data.batch;
+      document.getElementById("change-current-mode").textContent = data.mode;
+      document.getElementById("change-details").style.display = "block";
+      selectedNewBatch = null;
+      selectedNewMode = data.mode;
+      document.getElementById("change-btn-inperson").classList.toggle("selected", data.mode === "In-Person");
+      document.getElementById("change-btn-online").classList.toggle("selected", data.mode === "Online");
+      document.getElementById("change-batch-card").style.display = "block";
+      await fetchCounts();
+      renderChangeBatches();
+    } else {
+      errEl.innerHTML = `<div class="error-msg">No registration found for this number. Please check and try again.</div>`;
+    }
+  } catch(e) { errEl.innerHTML = `<div class="error-msg">Something went wrong. Please try again.</div>`; }
+  btn.disabled = false; btn.textContent = "Find my registration";
+}
+
+function selectChangeMode(mode) {
+  selectedNewMode = mode;
+  selectedNewBatch = null;
+  document.getElementById("change-btn-inperson").classList.toggle("selected", mode === "In-Person");
+  document.getElementById("change-btn-online").classList.toggle("selected", mode === "Online");
+  document.getElementById("change-submit-btn").disabled = true;
+  renderChangeBatches();
+}
+
+function renderChangeBatches() {
+  const list = document.getElementById("change-batch-list");
+  list.innerHTML = "";
+  const isInPerson = selectedNewMode === "In-Person";
+  BATCHES.forEach(b => {
+    const isSameBatchAndMode = b.key === changeData.batch && selectedNewMode === changeData.mode;
+    const c = (counts[b.key] && counts[b.key].offline) || 0;
+    const isFull = isInPerson && c >= LIMIT;
+    const div = document.createElement("div");
+    div.className = "batch-option" + (isFull||isSameBatchAndMode?" disabled":"") + (selectedNewBatch===b.key?" selected":"");
+    const tag = isSameBatchAndMode ? `<span class="spots" style="background:#f5f0e8;color:#b8a898;">Current</span>` : spotsHtml(b.key, isInPerson);
+    div.innerHTML = `<div class="batch-top"><span class="batch-name">${b.label}</span>${tag}</div><div class="batch-time">${b.time}</div>`;
+    if (!isFull && !isSameBatchAndMode) div.onclick = () => {
+      selectedNewBatch = b.key;
+      renderChangeBatches();
+      document.getElementById("change-submit-btn").disabled = false;
+    };
+    list.appendChild(div);
+  });
+}
+
+async function submitChange() {
+  const errEl = document.getElementById("change-error");
+  errEl.innerHTML = "";
+  const btn = document.getElementById("change-submit-btn");
+  btn.disabled = true; btn.textContent = "Updating…";
+  try {
+    const phone = changeData.phone || normalisePhone(document.getElementById("change-phone").value);
+    const res = await fetch(SCRIPT_URL, { method: "POST", redirect: "follow", body: JSON.stringify({ action: "update", phone, newBatch: selectedNewBatch, mode: selectedNewMode, row: changeData.row }) });
+    const data = await res.json();
+    if (data.success) {
+      showView("view-success");
+      document.getElementById("success-title").textContent = "Registration updated!";
+      document.getElementById("success-msg").textContent = `${changeData.name}, you're now confirmed for the ${selectedNewBatch} (${selectedNewMode}). See you on Yoga Day!`;
+    } else {
+      errEl.innerHTML = `<div class="error-msg">${data.message}</div>`;
+      btn.disabled = false; btn.textContent = "Confirm change";
+      fetchCounts(); renderChangeBatches();
+    }
+  } catch(e) {
+    errEl.innerHTML = `<div class="error-msg">Something went wrong. Please try again.</div>`;
+    btn.disabled = false; btn.textContent = "Confirm change";
+  }
+}
+</script>
+</body>
+</html>
